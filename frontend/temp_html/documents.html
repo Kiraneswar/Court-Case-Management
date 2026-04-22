@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architectural Counsel - Document Management</title>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#735c00",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-tint": "#465f88",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#2d476f",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary-fixed": "#d6e3ff",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed": "#241a00",
+                    "outline": "#74777f",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c4c6cf",
+                    "inverse-surface": "#2e3132",
+                    "secondary-container": "#b6d0ff",
+                    "background": "#f8f9fa",
+                    "primary-fixed-dim": "#aec7f6",
+                    "on-surface": "#191c1d",
+                    "primary-container": "#002147",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#d6e3ff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "secondary-fixed-dim": "#aec7f6",
+                    "tertiary-container": "#cca830",
+                    "on-tertiary-container": "#4f3e00",
+                    "secondary": "#465f88",
+                    "on-primary-container": "#708ab5",
+                    "on-secondary-fixed": "#001b3d",
+                    "inverse-primary": "#aec7f6",
+                    "on-surface-variant": "#44474e",
+                    "on-secondary-container": "#3f5881",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "on-background": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001b3d",
+                    "surface-bright": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "primary": "#000a1e",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container": "#edeeef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md text-blue-900 dark:text-blue-200 font-manrope text-sm font-medium tracking-tight docked full-width top-0 sticky z-40 shadow-[0px_4px_20px_rgba(0,33,71,0.04)] flex justify-between items-center px-8 py-3 w-full border-b border-blue-900/5">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-white">Architectural Counsel</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors px-2 py-1" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors px-2 py-1" href="#">Cases</a>
+<a class="text-blue-900 dark:text-blue-100 font-semibold border-b-2 border-amber-500 px-2 py-1" href="#">Documents</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-highest border-none rounded-sm pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-tertiary-container w-64" placeholder="Search archives..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-slate-50 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-slate-50 rounded-full transition-colors" data-icon="help_outline">help_outline</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="professional portrait of a legal executive with a clean minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApwZCSLsxHVo-eUxQjcvur41qCsXi9egtNDJyg3uUEpiOD7OWnoIzQvr46FmpjhJ6eMHZZmrnNJmA2B0Mwjeiz2SVGlDK-A42lYviUFdC2_OOBDeu-KPdqY9pWouwEPrEtwh8tirpY7dQw6VQ4rSZ1h4o2WqmnwDeIq0ewGqAIbMXs4vphw9mNkCYOs1712BLYpmOsgp8b2mzUWQMipScBZLvxFGYAo4JtdS3X31vOy6qdhHyIitdTUrDUGqLH7isIZoq9tmo5So0"/>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="bg-slate-50 dark:bg-slate-900 h-screen w-64 fixed left-0 top-0 pt-16 z-30 flex flex-col p-4 border-r border-blue-900/5 hidden lg:flex">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-black text-blue-900 dark:text-amber-500">The Counsel</h2>
+<p class="text-[11px] font-manrope font-semibold tracking-wide uppercase text-blue-900/60 dark:text-slate-400">Legal Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="gavel">gavel</span>
+                    Cases
+                </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+                    Clients
+                </a>
+<a class="bg-blue-900 text-white rounded-full flex items-center px-4 py-2 my-1 shadow-md font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="folder_open">folder_open</span>
+                    Documents
+                </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
+                    Reports
+                </a>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full bg-primary-container text-on-primary-fixed py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-md">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+                    Upload Document
+                </button>
+<div class="pt-4 border-t border-blue-900/10">
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="contact_support">contact_support</span>
+                        Help Center
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-8">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex gap-2 text-xs font-medium text-outline mb-2">
+<span>Cases</span>
+<span>/</span>
+<span>Case #2024-0892</span>
+</nav>
+<h1 class="text-4xl font-extrabold font-headline tracking-tighter text-primary">Document Repository</h1>
+<p class="text-on-surface-variant mt-1">Smith vs. Grayson Logistics - Civil Litigation</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-full border border-outline-variant/30 text-sm font-semibold text-primary hover:bg-surface-container-low transition-colors">
+                            Manage Permissions
+                        </button>
+<button class="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            New Folder
+                        </button>
+</div>
+</div>
+<!-- Intelligence Card -->
+<div class="bg-primary-container text-white p-6 rounded-xl shadow-xl flex items-center gap-6">
+<div class="bg-tertiary-container/20 p-4 rounded-full border border-tertiary-container/30">
+<span class="material-symbols-outlined text-3xl text-tertiary-fixed" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline font-bold text-lg mb-1">Counsel Insights: Key Clauses Identified</h3>
+<p class="text-on-primary-container text-sm leading-relaxed max-w-2xl">We've identified 4 critical indemnity clauses across your most recent Evidence uploads. Review the automated summary to prepare for next week's hearing.</p>
+</div>
+<button class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-sm font-bold backdrop-blur-sm transition-all whitespace-nowrap">View Summary</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left: Upload & Filters -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Drag and Drop Area -->
+<div class="bg-surface-container-low border-2 border-dashed border-outline-variant rounded-xl p-8 text-center group cursor-pointer hover:border-tertiary transition-colors">
+<div class="bg-surface-container-lowest w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h4 class="font-bold text-primary mb-1">Upload New Discovery</h4>
+<p class="text-xs text-on-surface-variant">Drag and drop files here, or <span class="text-tertiary font-bold">browse</span></p>
+<p class="text-[10px] text-outline mt-4 uppercase tracking-widest font-semibold">PDF, DOCX, XLSX (Max 50MB)</p>
+</div>
+<!-- Categories -->
+<section>
+<h3 class="text-[11px] font-bold text-outline uppercase tracking-[0.15em] mb-4">Classifications</h3>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-tertiary-fixed/20 transition-all border-l-4 border-tertiary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="gavel">gavel</span>
+<span class="text-sm font-semibold">Pleadings</span>
+</div>
+<span class="text-[10px] bg-surface-container-high px-2 py-0.5 rounded-full font-bold">12</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="inventory_2">inventory_2</span>
+<span class="text-sm font-semibold">Evidence</span>
+</div>
+<span class="text-[10px] bg-surface-container-high px-2 py-0.5 rounded-full font-bold">48</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="mail">mail</span>
+<span class="text-sm font-semibold">Correspondence</span>
+</div>
+<span class="text-[10px] bg-surface-container-high px-2 py-0.5 rounded-full font-bold">104</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+<span class="text-sm font-semibold">Internal Notes</span>
+</div>
+<span class="text-[10px] bg-surface-container-high px-2 py-0.5 rounded-full font-bold">5</span>
+</button>
+</div>
+</section>
+<!-- Storage Usage -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-t-4 border-primary">
+<h4 class="text-sm font-bold text-primary mb-4">Firm Storage</h4>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden mb-3">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[65%]"></div>
+</div>
+<div class="flex justify-between text-xs font-semibold">
+<span class="text-on-surface-variant">12.4 GB used</span>
+<span class="text-primary">20 GB Total</span>
+</div>
+</div>
+</div>
+<!-- Right: Document List (Bento Grid Style) -->
+<div class="lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Table Controls -->
+<div class="px-6 py-4 flex items-center justify-between bg-surface-container-low/50">
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-outline uppercase tracking-wider">Viewing: All Pleadings</span>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" data-icon="filter_list">filter_list</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded bg-white shadow-sm"><span class="material-symbols-outlined text-lg" data-icon="list">list</span></button>
+<button class="p-1.5 rounded hover:bg-white transition-colors"><span class="material-symbols-outlined text-lg text-outline" data-icon="grid_view">grid_view</span></button>
+</div>
+</div>
+<!-- Document Table -->
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30">
+<th class="px-6 py-4 text-left text-[11px] font-bold text-outline uppercase tracking-[0.05em]">Document Name</th>
+<th class="px-6 py-4 text-left text-[11px] font-bold text-outline uppercase tracking-[0.05em]">Upload Date</th>
+<th class="px-6 py-4 text-left text-[11px] font-bold text-outline uppercase tracking-[0.05em]">Size</th>
+<th class="px-6 py-4 text-right text-[11px] font-bold text-outline uppercase tracking-[0.05em]">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="picture_as_pdf">picture_as_pdf</span>
+<div>
+<p class="text-sm font-bold text-primary">Amended_Complaint_Final.pdf</p>
+<span class="text-[10px] bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Pleading</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">4.2 MB</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-600" data-icon="description">description</span>
+<div>
+<p class="text-sm font-bold text-primary">Discovery_Response_Schedule.docx</p>
+<span class="text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Evidence</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">Oct 22, 2023</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">128 KB</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="picture_as_pdf">picture_as_pdf</span>
+<div>
+<p class="text-sm font-bold text-primary">Exhibit_A_Photo_Logs.pdf</p>
+<span class="text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Evidence</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">Oct 20, 2023</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">22.1 MB</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-amber-600" data-icon="mail">mail</span>
+<div>
+<p class="text-sm font-bold text-primary">Email_Thread_Grayson_Legal.pdf</p>
+<span class="text-[10px] bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Correspondence</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">Oct 19, 2023</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">1.1 MB</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600" data-icon="table_view">table_view</span>
+<div>
+<p class="text-sm font-bold text-primary">Settlement_Calculator_Draft.xlsx</p>
+<span class="text-[10px] bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Confidential</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">Oct 15, 2023</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">45 KB</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-surface-container flex items-center justify-between">
+<span class="text-xs text-outline font-medium">Showing 1 to 5 of 168 documents</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded flex items-center justify-center hover:bg-surface-container-low text-outline transition-colors"><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 rounded flex items-center justify-center bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded flex items-center justify-center hover:bg-surface-container-low text-outline text-xs font-bold transition-colors">2</button>
+<button class="w-8 h-8 rounded flex items-center justify-center hover:bg-surface-container-low text-outline text-xs font-bold transition-colors">3</button>
+<button class="w-8 h-8 rounded flex items-center justify-center hover:bg-surface-container-low text-outline transition-colors"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Secondary Bento Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<h5 class="text-xs font-bold text-outline uppercase tracking-widest">Recent Activity</h5>
+<span class="text-[10px] text-tertiary font-bold px-2 py-1 bg-tertiary-fixed rounded">Live</span>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+<p class="text-xs font-medium">Marcus uploaded <span class="font-bold">Affidavit_Final.pdf</span></p>
+<span class="text-[10px] text-outline ml-auto">2m ago</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+<p class="text-xs font-medium">Sarah updated <span class="font-bold">Evidence Folder</span> permissions</p>
+<span class="text-[10px] text-outline ml-auto">1h ago</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex items-center gap-6 overflow-hidden">
+<div class="flex-1">
+<h5 class="text-xs font-bold text-outline uppercase tracking-widest mb-2">Team Collaborators</h5>
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-4 border-white" data-alt="portrait of a young professional legal assistant with a warm smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDULxoaYGo9aId_ZCedcZki-eHJRE71zUNWELM-7E60ySvIH-oQMjLPQwvCtAY1oNiLrtZhfKokE1zyRphH79dQ49OM_6v5Tm1J2Ji7EMXgff5EMvQ8hujfvetpawsiyBMHKLBf7eowbpFJfWY07TiFW9YrhJzIakhMP6kcvQSeeIG4qE3g8jkndM3sOqzr_Q3fiachVGEuz53frKHZKVUY1iENWMUwkeccJ4ycPmJ_AAtEnD0n7HcF4FQBTrQa02rTSXkr13669Zc"/>
+<img class="w-10 h-10 rounded-full border-4 border-white" data-alt="portrait of an experienced senior partner at a law firm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHgwbbDlQmfnP6m0TKxGyfMbtViNBpvdIlql_tih69POijOMdNzP8Yyk3wBaA-Z3Pnnhw5VB5qorTRkjjnGjnWx2rz7BTjKytjLrF5I_7mXKZG_ImKTlALm2eFBqvs6j6-QKrOgIkbA6Z5rChPPPtlzO3MyU4sEAHAtoozxhyq8a8ZmGBo5ozhu4O97Nx6A6bYLmYwX7rq2oiA9ohjTTryGp6mLtv54b74hB-6CHjnVxl_Zx6FYtWy3BHLb7ul1AP2jhDCOt1c5hw"/>
+<img class="w-10 h-10 rounded-full border-4 border-white" data-alt="portrait of a focused paralegal working in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcmf4MUd58LVOgazQE_qblp4SAGrcK-0g9wuwldmiPK1yZJW6gIjCn-_CdyWIXOAUwXPJdte1QcuV1WiFK0bQXXPHSTxKkNSaGej30qAshDGK5AmEPzHaJuf-IWxEUwUFAI2V4anJfqAymZG9gzPUauykwmLC5NMGsa4W8Pr7gZIADpO5loVSTjp5SWlmBcG1xlRmTE2bvcD0IBv95VbJNewcOIIyxvXER1AMRkhl5lgaVzRM8ukyBOfAIXZHOtnUdZRKdKCQmDdM"/>
+<div class="w-10 h-10 rounded-full border-4 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+4</div>
+</div>
+</div>
+<button class="p-3 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md px-6 py-4 flex justify-between items-center z-50 border-t border-blue-900/5 shadow-[0px_-4px_20px_rgba(0,33,71,0.04)]">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">HOME</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="text-[10px] font-bold">CASES</span>
+</button>
+<button class="bg-blue-900 text-white p-3 rounded-full -mt-10 shadow-lg border-4 border-white">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-blue-900">
+<span class="material-symbols-outlined" data-icon="folder_open" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="text-[10px] font-bold">DOCS</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold">SET</span>
+</button>
+</nav>
+</body></html>

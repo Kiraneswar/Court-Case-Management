@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architectural Counsel - Case Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#241a00",
+                    "on-surface-variant": "#44474e",
+                    "tertiary-fixed": "#ffe088",
+                    "surface": "#f8f9fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "primary-container": "#002147",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary-container": "#708ab5",
+                    "on-background": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "error": "#ba1a1a",
+                    "primary": "#000a1e",
+                    "secondary-container": "#b6d0ff",
+                    "on-primary-fixed": "#001b3d",
+                    "on-secondary-fixed": "#001b3d",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed-dim": "#aec7f6",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "surface-dim": "#d9dadb",
+                    "on-secondary-fixed-variant": "#2d476f",
+                    "surface-tint": "#465f88",
+                    "background": "#f8f9fa",
+                    "inverse-primary": "#aec7f6",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed-dim": "#aec7f6",
+                    "inverse-surface": "#2e3132",
+                    "secondary": "#465f88",
+                    "tertiary-container": "#cca830",
+                    "on-tertiary-container": "#4f3e00",
+                    "outline": "#74777f",
+                    "primary-fixed": "#d6e3ff",
+                    "surface-variant": "#e1e3e4",
+                    "secondary-fixed": "#d6e3ff",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-secondary-container": "#3f5881",
+                    "outline-variant": "#c4c6cf",
+                    "surface-bright": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#735c00",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 border-r border-blue-900/5 z-50">
+<div class="p-6 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-900 dark:text-amber-500 font-headline">The Counsel</h1>
+<p class="text-[10px] font-manrope font-semibold tracking-wide uppercase text-slate-500">Legal Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 transition-all hover:bg-blue-100 font-headline font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="bg-blue-900 text-white rounded-full flex items-center px-4 py-2 my-1 shadow-md font-headline font-semibold tracking-wide uppercase text-[11px] scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span> Cases
+            </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 transition-all hover:bg-blue-100 font-headline font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span> Clients
+            </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 transition-all hover:bg-blue-100 font-headline font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span> Reports
+            </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 transition-all hover:bg-blue-100 font-headline font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span> Settings
+            </a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full bg-tertiary text-on-tertiary px-4 py-3 rounded-xl font-headline font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-tertiary/20 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span> New Case
+            </button>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 mt-4 font-headline font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="contact_support">contact_support</span> Help Center
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen flex flex-col relative overflow-y-auto h-screen hide-scrollbar">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 flex justify-between items-center px-8 py-3 w-full border-b border-blue-900/5 shadow-[0px_4px_20px_rgba(0,33,71,0.04)]">
+<div class="flex items-center gap-6">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-white font-headline">Architectural Counsel</span>
+<div class="hidden lg:flex items-center gap-4 bg-surface-container-low px-4 py-2 rounded-full border-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body w-64 text-on-surface" placeholder="Search cases, documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<img alt="User profile" class="w-9 h-9 rounded-full object-cover border border-outline-variant/20" data-alt="professional portrait of a confident lawyer in a high-end office setting, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSYxfJqx7scDeoocUHbSkyzTt7LBa1peN5MeU8_AoUEH1tJdaonBPVXOIoe-5wHXwv3c6Cp5CBOR8xmBGCO9d-qAkCMFC6Cm0MQMUVeYLPUNniK-7Q3WBbdluJwctKgBXvhnMbB8HJO4dlXwtxDjIjosalhTabDg3Mx4tEgjTfxInplVFFGKltDoOE41pFPHDZjaiZ8rHPFFXUQ1DFkqSF-ofsOF7o00vKJG23zq1KP3CJUgFMqVYttLeFGEdNU_-Hbxr7SS7KCI8"/>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-4xl font-headline font-extrabold tracking-tight text-primary-container">Case Management</h2>
+<p class="text-on-surface-variant font-body mt-1">Reviewing 1,248 active matters within the digital atelier.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-2 rounded-md bg-surface-container-lowest shadow-sm text-sm font-semibold text-primary-container">Active</button>
+<button class="px-4 py-2 rounded-md text-sm font-medium text-outline">Archived</button>
+</div>
+<button class="flex items-center gap-2 bg-primary-container text-white px-5 py-2.5 rounded-lg font-headline font-bold text-sm shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="file_download">file_download</span> Export CSV
+                    </button>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="bg-surface-container-low p-2 rounded-2xl flex flex-wrap items-center gap-3">
+<div class="flex-1 min-w-[200px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="filter_list">filter_list</span>
+<select class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-3 text-sm font-medium text-on-surface focus:ring-2 ring-tertiary/20">
+<option>All Case Types</option>
+<option>Litigation</option>
+<option>Corporate</option>
+<option>Real Estate</option>
+<option>Intellectual Property</option>
+</select>
+</div>
+<div class="flex-1 min-w-[200px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="event">event</span>
+<select class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-3 text-sm font-medium text-on-surface focus:ring-2 ring-tertiary/20">
+<option>Any Date</option>
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>Upcoming Hearings</option>
+</select>
+</div>
+<div class="flex-1 min-w-[200px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="label">label</span>
+<select class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-3 text-sm font-medium text-on-surface focus:ring-2 ring-tertiary/20">
+<option>All Statuses</option>
+<option>Ongoing</option>
+<option>Pending</option>
+<option>Closed</option>
+</select>
+</div>
+<button class="bg-surface-container-highest text-primary-container font-headline font-bold text-sm px-6 py-3 rounded-xl hover:bg-primary-container hover:text-white transition-all">
+                    Apply Filters
+                </button>
+</div>
+<!-- Table Section -->
+<div class="bg-surface-container-lowest rounded-[24px] shadow-[0px_12px_40px_rgba(0,33,71,0.08)] overflow-hidden">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-5 font-headline text-[11px] font-bold tracking-[0.05em] text-outline uppercase">Case ID</th>
+<th class="px-6 py-5 font-headline text-[11px] font-bold tracking-[0.05em] text-outline uppercase">Client Name</th>
+<th class="px-6 py-5 font-headline text-[11px] font-bold tracking-[0.05em] text-outline uppercase">Lead Lawyer</th>
+<th class="px-6 py-5 font-headline text-[11px] font-bold tracking-[0.05em] text-outline uppercase">Matter Type</th>
+<th class="px-6 py-5 font-headline text-[11px] font-bold tracking-[0.05em] text-outline uppercase">Status</th>
+<th class="px-6 py-5 font-headline text-[11px] font-bold tracking-[0.05em] text-outline uppercase">Hearing Date</th>
+<th class="px-6 py-5 font-headline text-[11px] font-bold tracking-[0.05em] text-outline uppercase text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 font-headline font-bold text-primary-container">#LIT-9482</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container text-xs font-bold">BS</div>
+<span class="font-semibold text-sm">Blackwood Strategies</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface-variant">Alexander Reed</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-xs font-bold text-primary-container">Litigation</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">Ongoing</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 12, 2023</td>
+<td class="px-6 py-4 text-center">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors text-outline">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 font-headline font-bold text-primary-container">#CORP-2105</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed text-xs font-bold">NV</div>
+<span class="font-semibold text-sm">Novellus Ventures</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface-variant">Eleanor Vance</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-xs font-bold text-primary-container">Corporate</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-high text-outline px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">Pending</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Oct 18, 2023</td>
+<td class="px-6 py-4 text-center">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors text-outline">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Intelligence Card Nested -->
+<tr class="bg-primary-container text-white">
+<td class="px-6 py-4" colspan="7">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary-fixed" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-headline font-semibold text-sm">Intelligence Insight: Case #CORP-2105 shows high probability of early settlement based on similar precedents.</span>
+</div>
+<button class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest border-b border-tertiary-fixed/50 pb-0.5">Analyze Matter</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 font-headline font-bold text-primary-container">#RE-5510</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-on-secondary-fixed text-xs font-bold">HG</div>
+<span class="font-semibold text-sm">Horizon GRP</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface-variant">Julian Thorne</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-xs font-bold text-primary-container">Real Estate</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">Closed</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium text-outline">Sep 28, 2023</td>
+<td class="px-6 py-4 text-center">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors text-outline">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 font-headline font-bold text-primary-container">#IP-1102</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed text-xs font-bold">ST</div>
+<span class="font-semibold text-sm">Syntech Labs</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface-variant">Alexander Reed</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-xs font-bold text-primary-container">IP Law</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">Ongoing</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Nov 04, 2023</td>
+<td class="px-6 py-4 text-center">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors text-outline">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="flex items-center justify-between px-8 py-5 border-t border-surface-container-low">
+<p class="text-xs font-body text-outline">Showing <span class="font-bold text-on-surface">1-4</span> of 1,248 results</p>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg hover:bg-surface-container-low text-outline disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-low text-xs font-bold">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-low text-xs font-bold">3</button>
+<span class="px-2 text-outline">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-low text-xs font-bold">42</button>
+<button class="p-2 rounded-lg hover:bg-surface-container-low text-outline">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Content: Quick Stats Bento -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-8">
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<p class="text-[11px] font-headline font-bold text-outline uppercase tracking-wider">Upcoming Hearings</p>
+<h3 class="text-3xl font-headline font-extrabold text-primary-container mt-2">14</h3>
+<p class="text-xs text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="schedule">schedule</span> This week
+                    </p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<p class="text-[11px] font-headline font-bold text-outline uppercase tracking-wider">Billable Velocity</p>
+<h3 class="text-3xl font-headline font-extrabold text-primary-container mt-2">94%</h3>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-tertiary-container w-[94%]"></div>
+</div>
+</div>
+<div class="md:col-span-2 bg-primary-container p-6 rounded-2xl relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-[11px] font-headline font-bold text-on-primary-container uppercase tracking-wider">Firm Capacity</p>
+<h3 class="text-2xl font-headline font-extrabold text-white mt-2">Optimal Load</h3>
+<p class="text-sm text-on-primary-container mt-2 max-w-[200px]">Strategic resource allocation suggest space for 3 new high-priority litigation cases.</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-white/5 rotate-12 group-hover:rotate-0 transition-transform duration-500" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 flex justify-around items-center px-4 py-3 border-t border-blue-900/5">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">HOME</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-blue-900" href="#">
+<span class="material-symbols-outlined" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<span class="text-[10px] font-bold border-b-2 border-amber-500">CASES</span>
+</a>
+<button class="bg-primary-container text-white w-12 h-12 rounded-full -mt-8 shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-bold">CLIENTS</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold">SETTINGS</span>
+</a>
+</nav>
+</body></html>

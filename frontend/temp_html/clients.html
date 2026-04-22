@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clients | Architectural Counsel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#735c00",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "surface-tint": "#465f88",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#2d476f",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary-fixed": "#d6e3ff",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed": "#241a00",
+                    "outline": "#74777f",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c4c6cf",
+                    "inverse-surface": "#2e3132",
+                    "secondary-container": "#b6d0ff",
+                    "background": "#f8f9fa",
+                    "primary-fixed-dim": "#aec7f6",
+                    "on-surface": "#191c1d",
+                    "primary-container": "#002147",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#d6e3ff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "secondary-fixed-dim": "#aec7f6",
+                    "tertiary-container": "#cca830",
+                    "on-tertiary-container": "#4f3e00",
+                    "secondary": "#465f88",
+                    "on-primary-container": "#708ab5",
+                    "on-secondary-fixed": "#001b3d",
+                    "inverse-primary": "#aec7f6",
+                    "on-surface-variant": "#44474e",
+                    "on-secondary-container": "#3f5881",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "on-background": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001b3d",
+                    "surface-bright": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "primary": "#000a1e",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container": "#edeeef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col p-4 border-r border-blue-900/5 z-50">
+<div class="flex items-center gap-3 px-2 mb-10">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-tertiary-fixed shadow-inner">
+<span class="material-symbols-outlined" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<div>
+<div class="text-lg font-black text-blue-900 dark:text-amber-500 leading-tight">The Counsel</div>
+<div class="font-manrope font-semibold tracking-wide uppercase text-[11px] text-blue-900/60">Legal Management</div>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="gavel">gavel</span>
+                Cases
+            </a>
+<a class="bg-blue-900 text-white rounded-full flex items-center px-4 py-2 my-1 shadow-md font-manrope font-semibold tracking-wide uppercase text-[11px] scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+                Clients
+            </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="folder_open">folder_open</span>
+                Documents
+            </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
+                Reports
+            </a>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 my-1 hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-all font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto border-t border-blue-900/5 pt-4 space-y-4">
+<button class="w-full bg-primary-container text-white py-3 rounded-xl font-headline font-bold text-sm shadow-lg shadow-blue-900/10 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                Upload Document
+            </button>
+<a class="text-blue-900/60 dark:text-slate-400 flex items-center px-4 py-2 font-manrope font-semibold tracking-wide uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="contact_support">contact_support</span>
+                Help Center
+            </a>
+</div>
+</aside>
+<!-- Main Content Stage -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar Component -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-8 py-3 w-full docked full-width top-0 sticky z-40 shadow-[0px_4px_20px_rgba(0,33,71,0.04)]">
+<div class="flex items-center gap-6">
+<h1 class="text-xl font-bold tracking-tighter text-blue-900 dark:text-white">Architectural Counsel</h1>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-tertiary-container transition-all" placeholder="Search across all entities..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-blue-900/5 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-blue-900 leading-none">Marcus Thorne, Esq.</p>
+<p class="text-[11px] text-slate-500 font-medium">Senior Partner</p>
+</div>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-tertiary/20" data-alt="professional portrait of a senior lawyer in a dark blue suit with a neutral office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyTVlZsvttavvnucSrnZtX2sVcMlfEilabWlRs872FUGCBIHzDax60TNACMr8TQ04xjQM2-qSdF1cqm-OUv7zKyEuGMFHuhBrPKvtGJF2KAM0g5VMOK09sJkYLx5Cw-Hjja65Snx-vz5axjo5wVKTVp_8-cNzhIrqu0WWTAPeXGoM9P_WP9gqC82CN_JUabSzDmp-mq8ucOC453whfqAHVI_xCgSL0ygDcO_anQl-fmNzb3CpAfRixwthxF9M5dbEZTFWKc2EOqkY"/>
+</div>
+</div>
+</header>
+<div class="p-8">
+<!-- Section Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-3xl font-extrabold text-primary tracking-tight mb-2">Client Management</h2>
+<p class="text-on-surface-variant font-medium max-w-md">Orchestrate your firm's relationships. Manage legal profiles, historical case data, and active engagement metrics.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-surface-container-lowest text-blue-900 rounded-lg font-headline font-bold text-sm shadow-sm flex items-center gap-2 border border-blue-900/5 hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Filter View
+                    </button>
+<button class="px-5 py-2.5 bg-tertiary text-white rounded-lg font-headline font-bold text-sm shadow-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="person_add">person_add</span>
+                        Add Client
+                    </button>
+</div>
+</div>
+<!-- Intelligence Stats Grid -->
+<div class="grid grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_20px_rgba(0,33,71,0.02)]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-[11px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-[11px] font-headline font-bold uppercase tracking-wider text-outline mb-1">Total Active Clients</p>
+<p class="text-2xl font-black text-blue-900">1,248</p>
+</div>
+<div class="bg-primary-container p-6 rounded-xl shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-[11px] font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full">AI INSIGHT</span>
+</div>
+<p class="text-[11px] font-headline font-bold uppercase tracking-wider text-on-primary-container mb-1">Retention Risk</p>
+<p class="text-2xl font-black text-white">Low (2.4%)</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_20px_rgba(0,33,71,0.02)]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-blue-900" data-icon="request_quote" style="font-variation-settings: 'FILL' 1;">request_quote</span>
+</div>
+<p class="text-[11px] font-headline font-bold uppercase tracking-wider text-outline mb-1">Avg. Client Value</p>
+<p class="text-2xl font-black text-blue-900">$24,850</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_20px_rgba(0,33,71,0.02)]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="text-[11px] font-headline font-bold uppercase tracking-wider text-outline mb-1">Compliance Rate</p>
+<p class="text-2xl font-black text-blue-900">99.8%</p>
+</div>
+</div>
+<!-- Client Grid: Asymmetric Bento Style -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Client Card 1 -->
+<div class="col-span-12 lg:col-span-4 group cursor-pointer">
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<div class="h-32 bg-slate-100 relative">
+<img class="w-full h-full object-cover opacity-60" data-alt="modern corporate office lobby with glass walls and minimalist furniture in cool morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBICyWt-SVN_TljiBxzDt6LLoExRz1JlT5wTS5zVpdS6wrCUgVOT5ppyEq8zMiYUOp_w43AV4rkp7oD33NRnN0RwCBN_KJOMF73Ahm-3J8IjuEp4XUqnBcxXzthTH71qk7Bnzv6528srxyXZjTdje4kE6r1ewaQmqFpEdSGJvA_t6ZPTIuznsZ41Ts9Wxv9SxjMGDkaQ0O6raQNjTefmEpZOhlKQEIVsxvEObnz84K7uvT6M7YzIAkMLj1UQ71xjT7kfK0mAdIoN84"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute -bottom-6 left-6">
+<img class="w-16 h-16 rounded-xl object-cover ring-4 ring-surface-container-lowest shadow-md" data-alt="professional portrait of a middle-aged male executive with glasses in a light grey suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRxakCaof-GTxPLn-h7n_kj9reQqap2mB335v4BPyhmmFKknvZ8T1MsGqMZz0Ribgeczx4x5QzFP_x72YvRztNMmtdVre9QY0sBX7a3dS4Obaag-4R8Wow4u4e5Z2meS5rRVROhYlQkZdllOYeYfhlje5rfHsNgS7FrJALNz42fbJld4wWn41_uI1aBEVNDw0jMhGpbL6RGhV_JQPkk6LTmOFn1i7nVhSKY5qMjcXWRrWT731uZEQkT3s8OyWu_tHySs2WJYGZWjY"/>
+</div>
+<div class="absolute top-4 right-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Premium</span>
+</div>
+</div>
+<div class="pt-10 pb-6 px-6">
+<h3 class="text-lg font-bold text-primary mb-1">Sterling-Bridge Holdings</h3>
+<p class="text-sm text-outline mb-4">Contact: Arthur Sterling</p>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Active Cases</p>
+<p class="text-lg font-black text-blue-900">14</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<p class="text-sm font-semibold text-green-600 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-600"></span> Active
+                                    </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-slate-50">
+<button class="flex-1 py-2 text-[11px] font-bold uppercase tracking-widest text-blue-900 hover:bg-slate-50 rounded-lg transition-colors">View Dossier</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-blue-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Client Card 2 -->
+<div class="col-span-12 lg:col-span-4 group cursor-pointer">
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<div class="h-32 bg-slate-100 relative">
+<img class="w-full h-full object-cover opacity-60" data-alt="architectural low angle view of a sleek glass and steel skyscraper against a clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArjK8J6hhhG4Efd6wQhiREkn8IY19quLatrEWby1mVE0DRrDTbS8kHL1Nlgk_uahEcbUT2L_tQUH2RnkIcuTww4WxI3SRhMq9joPWV9A1-CZcqQ05Pll9xATaj_xjWLmCkkmUHw7ZFjgL8Iz-31ztw6CDq29QdPIiJ8jjeeS3tpbUQ5xFFxlfRB9JyvdlVVkkOXwuvPTONz5RoxSshOlJMiuaJZr6WBcMN8BKhYTSGzPIQrqoVoh-rnaC-5b8Tt3BAKHwZ9rbqpFY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute -bottom-6 left-6">
+<img class="w-16 h-16 rounded-xl object-cover ring-4 ring-surface-container-lowest shadow-md" data-alt="close-up portrait of a professional woman with a warm smile wearing a navy blue blazer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKSoKwxF2enHElGDPua_uypQB_OuajyfgrVcw8yNw9WR7W_IoZybYQdL4CpYeO_nOQrMgxp9e2kI0lXaDv6cWH_NeIz4mMh8DYcYOO87IzJ-dxp9jwZv5yNQdtveFgs7GOXUxwEtfFmN7fMYupwthVbECF0vSFu3LawhEXpaCcTe0nciDxr3rAq-xPttm93SwhAgU1PsBGylEyIzVCnodc9j-ycERuHPglQDHBoaXKOgPQewB2yXuoXyzFKCglYQU9XQIbbw99f3E"/>
+</div>
+</div>
+<div class="pt-10 pb-6 px-6">
+<h3 class="text-lg font-bold text-primary mb-1">Aethelgard Dynamics</h3>
+<p class="text-sm text-outline mb-4">Contact: Elena Moretti</p>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Active Cases</p>
+<p class="text-lg font-black text-blue-900">03</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<p class="text-sm font-semibold text-amber-600 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-amber-600"></span> Pending
+                                    </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-slate-50">
+<button class="flex-1 py-2 text-[11px] font-bold uppercase tracking-widest text-blue-900 hover:bg-slate-50 rounded-lg transition-colors">View Dossier</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-blue-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Client Card 3 -->
+<div class="col-span-12 lg:col-span-4 group cursor-pointer">
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<div class="h-32 bg-slate-100 relative">
+<img class="w-full h-full object-cover opacity-60" data-alt="bright open-plan creative office space with white desks and colorful plants in soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0dG05h3SuAsH1h_j2w5swcq_zipGQYhu72aw1e1Vp-e8v9fXLJwTHsxdPJhgOlgaJwV240Dw3cXfZadNDKdCmpWPJ_R6fLu11gSmkgKTkFuaV2kZCySKzPw_67__j1Z14DgtelWasG1awWC2myml58dpPy1ITEJBOaKnpHhBGg6j4K2ZxFkVz36lGnH7FYXT5iJveOVTscbyPybdrwYZiE92RdJfbStaOP1NuCtaznSAq9I7Df8Cbw8XiCDFWEmGtuopTE0QoJE0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute -bottom-6 left-6">
+<img class="w-16 h-16 rounded-xl object-cover ring-4 ring-surface-container-lowest shadow-md" data-alt="portrait of a young entrepreneur in a white shirt leaning against a brick wall in a casual office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJLezFeVdjndvyuM4RjPeaghOKul6mQpSKrwpMj1UU3Okg3jb5PJgzI5cQf0sary0kkPSyklQH_Skf3zksOqfYR0DEXuf8q2gH2uYbCpDjwWfL0WgMi9L3E-0VG1SQeqyoy0FP5Lz0LnJdOU7KBgMsUBhskP99kZt1GgnftNhrX8_-eFrbvASu6LKwu8nRMBwkkDJIYbPHUn7MuFt9CT1Q3jGbC4oV8BJmmKDYSx5ybWS2EhRrBBzWDRYDTLjyYvANwjVGJU8voB0"/>
+</div>
+</div>
+<div class="pt-10 pb-6 px-6">
+<h3 class="text-lg font-bold text-primary mb-1">Nexus Bio-Tech Ltd</h3>
+<p class="text-sm text-outline mb-4">Contact: Dr. Julian Vane</p>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Active Cases</p>
+<p class="text-lg font-black text-blue-900">08</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<p class="text-sm font-semibold text-green-600 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-600"></span> Active
+                                    </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-slate-50">
+<button class="flex-1 py-2 text-[11px] font-bold uppercase tracking-widest text-blue-900 hover:bg-slate-50 rounded-lg transition-colors">View Dossier</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-blue-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Asymmetric "Featured" Client Detail Area (Large Card) -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest p-8 rounded-2xl h-full shadow-[0px_12px_40px_rgba(0,33,71,0.06)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="query_stats">query_stats</span>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-blue-900">High-Value Engagement</h3>
+<p class="text-sm text-outline">Priority monitoring for top 1% clients</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Last Review</p>
+<p class="text-sm font-bold text-blue-900">Oct 24, 2023</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl group hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="professional headshot of an elderly gentleman with white hair and sharp intelligent eyes wearing a beige sweater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIgBJEFyLjPtMA11D6MkyBzE9VNOkNLVAl8LihE39FXxAwycKKLjmcMG9wOQ8B_6t6XlRI0ZTPGfOITEeq7gnftK4K1CjFXrlfSqyebikXfs5gQDvMYUmdIdGrQrb8lzSD32ghlt6csPnZPL4mNpI7zSHfrT4v7Vqj8EKoHit8qOidj478QgxBSo1SA-Yt_Ce78DLWQqzhkCWNg0hqbwhcyEkLVgcFPPcoWR1krq-tsEPPXs5YjiKmhEq4j0rFFw7bshXzWcNMCBc"/>
+<div>
+<p class="font-bold text-blue-900">Vanderbilt Estates</p>
+<p class="text-xs text-outline">Real Estate Portfolio</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-outline">Risk</p>
+<p class="text-xs font-bold text-green-600">Stable</p>
+</div>
+<button class="bg-primary-container text-white px-4 py-2 rounded-lg text-xs font-bold tracking-tight">Manage</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl group hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="portrait of a confident woman in a black turtleneck with short dark hair in a minimalist setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGVBMr_LDgyvPJ0ArQVxHYZh6hFN0YG5EJiAXhBO4O1Cmw2PsmbxdIszD61mqjijrao9tDXTDGDrU1UJATZLdRt9ZQSmiTkU7ip-zlPBBTItZBUSmO3sXTbWSD48okyTUG79tmT1Mj_Pf3dYn_08wbC_UvmqQda7gaycQ1uSfiWHCeu7XYhY16pOH3enuorSyjdes6YXOqarLILXDYWPjC0LGC2XE58hdjcvBB0b8MNcmta_xdmwY3yH7Fmd3U2kaQmPco8oNrtTI"/>
+<div>
+<p class="font-bold text-blue-900">Azure Sky Logistics</p>
+<p class="text-xs text-outline">Maritime Law</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-outline">Risk</p>
+<p class="text-xs font-bold text-amber-600">Audit</p>
+</div>
+<button class="bg-primary-container text-white px-4 py-2 rounded-lg text-xs font-bold tracking-tight">Manage</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl group hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="professional portrait of a young man with a slight beard wearing a dark grey suit in a brightly lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzwAXiLJ6Z-o3wY3u1xUeySWHqBj4QrpoHook7R74DIxsAY7D4GagF6JR5KeM3F53iPjA-RcCy1QLYPL_e4IFq-llH8L_YtV6QWkHjBexPmGTtTQibmGJs0gOLsJ1hMgBlLU3ZdSbDH2beWJji3kkjGWwTCzMs265_Y9AxSn4s_FGguzqrZSazYcPpmpwh7y7LgBFXbKVVL6a9yWRigZKAVRSxii1XK3hYfhQTs7HK_ovRwKcsxL_zboOoX3yQ3sh9MotoA_xcYkA"/>
+<div>
+<p class="font-bold text-blue-900">Titan Energy Partners</p>
+<p class="text-xs text-outline">Environmental Litigation</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-outline">Risk</p>
+<p class="text-xs font-bold text-green-600">Stable</p>
+</div>
+<button class="bg-primary-container text-white px-4 py-2 rounded-lg text-xs font-bold tracking-tight">Manage</button>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full text-center py-4 text-[10px] font-headline font-bold uppercase tracking-[0.2em] text-outline hover:text-tertiary transition-colors mt-4">
+                            Expand All Enterprise Entities
+                        </button>
+</div>
+</div>
+<!-- Intelligence Card -->
+<div class="col-span-12 lg:col-span-4 bg-primary-container text-white p-8 rounded-2xl flex flex-col justify-between shadow-xl relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6 backdrop-blur-md">
+<span class="material-symbols-outlined text-tertiary-fixed text-[28px]" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="text-2xl font-black mb-4">Discovery Intelligence</h3>
+<p class="text-on-primary-container leading-relaxed mb-8">AI has detected a potential conflict of interest within 'Titan Energy Partners' new acquisition strategy. 14 clauses require immediate partner review.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs font-bold tracking-tight py-2 border-b border-white/10">
+<span>Entity Match Found</span>
+<span class="text-tertiary-fixed">84% Certainty</span>
+</div>
+<div class="flex items-center justify-between text-xs font-bold tracking-tight py-2 border-b border-white/10">
+<span>Risk Level</span>
+<span class="text-red-400">High Critical</span>
+</div>
+</div>
+</div>
+<button class="relative z-10 mt-10 w-full bg-tertiary-fixed text-on-tertiary-fixed py-3 rounded-xl font-headline font-black text-sm uppercase tracking-wider hover:bg-white transition-colors">
+                        Launch AI Audit
+                    </button>
+</div>
+</div>
+<!-- Footer Pagination / Status -->
+<div class="mt-12 flex items-center justify-between border-t border-blue-900/5 pt-8">
+<p class="text-xs font-medium text-outline">Showing <span class="text-blue-900 font-bold">1 - 24</span> of <span class="text-blue-900 font-bold">1,248</span> strategic clients</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container border border-blue-900/5 flex items-center justify-center text-blue-900 opacity-50"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 rounded bg-primary-container text-white flex items-center justify-center text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded bg-surface-container border border-blue-900/5 flex items-center justify-center text-xs font-bold text-blue-900 hover:bg-slate-200">2</button>
+<button class="w-8 h-8 rounded bg-surface-container border border-blue-900/5 flex items-center justify-center text-xs font-bold text-blue-900 hover:bg-slate-200">3</button>
+<button class="w-8 h-8 rounded bg-surface-container border border-blue-900/5 flex items-center justify-center text-blue-900 hover:bg-slate-200"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
